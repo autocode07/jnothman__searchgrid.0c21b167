@@ -45,41 +45,10 @@ def _build_param_grid(estimator):
     if isinstance(grid, _Mapping):
         grid = [grid]
 
-    # handle estimator parameters having their own grids
-    for param_name, value in estimator.get_params().items():
-        if '__' not in param_name and hasattr(value, 'get_params'):
-            out = []
-            value_grid = _build_param_grid(value)
-            for sub_grid in grid:
-                if param_name in sub_grid:
-                    sub_grid = [sub_grid]
-                else:
-                    sub_grid = _update_grid([sub_grid], value_grid,
-                                            param_name + '__')
-                out.extend(sub_grid)
-            grid = out
-
     # handle grid values having their own grids
     out = []
     for out_d in grid:
         part = [out_d]
-        for param_name, values in out_d.items():
-            to_update = []
-            no_sub_grid = []
-            for v in values:
-                if hasattr(v, 'get_params'):
-                    sub_grid = _build_param_grid(v)
-                    if sub_grid is not None:
-                        to_update.extend(_update_grid([{param_name: [v]}],
-                                                      sub_grid,
-                                                      param_name + '__'))
-                        continue
-                no_sub_grid.append(v)
-
-            if no_sub_grid:
-                to_update.append({param_name: no_sub_grid})
-
-            part = _update_grid(part, to_update)
         out.extend(part)
 
     if out == [{}]:
