@@ -29,9 +29,6 @@ def _update_grid(dest, src, prefix=None):
     # TODO: needs docs
     if src is None:
         return dest
-    if prefix:
-        src = [{prefix + k: v for k, v in d.items()}
-               for d in src]
     out = []
     for d1, d2 in _itertools.product(dest, src):
         out_d = d1.copy()
