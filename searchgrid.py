@@ -111,8 +111,7 @@ def build_param_grid(estimator):
 
 def _check_estimator(estimator):
     if isinstance(estimator, list):
-        estimator = set_grid(_Pipeline([('root', estimator[0])]),
-                             root=estimator)
+        pass
     elif not hasattr(estimator, 'fit'):
         raise ValueError('Expected estimator, but %r does not have .fit'
                          % estimator)
