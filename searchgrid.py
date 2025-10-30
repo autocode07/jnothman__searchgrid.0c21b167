@@ -131,4 +131,5 @@ def make_grid_search(estimator, **kwargs):
         :class:`sklearn.model_selection.GridSearchCV` constructor.
     """
     estimator = _check_estimator(estimator)
-    return _GridSearchCV(estimator, build_param_grid(estimator), **kwargs)
+    param_grid = build_param_grid(estimator)
+    return _GridSearchCV(estimator, param_grid, **kwargs)
