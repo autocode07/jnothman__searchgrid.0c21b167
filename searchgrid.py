@@ -114,8 +114,8 @@ def _check_estimator(estimator):
         estimator = set_grid(_Pipeline([('root', estimator[0])]),
                              root=estimator)
     elif not hasattr(estimator, 'fit'):
-        raise ValueError('Expected estimator, but %r does not have .fit'
-                         % estimator)
+        raise ValueError(estimator
+                         % 'Expected estimator, but %r does not have .fit')
     return estimator
 
 
